@@ -22,8 +22,8 @@ public class Eljocdelpenjat {
         mostrarEstat(estat);
 
         while (errors < 6 && !paraulaCompletada(estat)) {
-            System.out.println("\nErrors: " + errors + "/6");
-            mostrarNinot(errors);
+            System.out.println(" Errors: " + errors + "/6");
+            mostrarNinot(errors);   
 
             char lletra = demanarLletra();
 
@@ -38,14 +38,14 @@ public class Eljocdelpenjat {
         }
 
         if (paraulaCompletada(estat)) {
-            System.out.println("\n🎉 Has guanyat! La paraula era: " + paraula);
+            System.out.println(" Has guanyat! La paraula era: " + paraula);
         } else {
             mostrarNinot(errors);
-            System.out.println("\n💀 Has perdut! La paraula era: " + paraula);
+            System.out.println(" Has perdut! La paraula era: " + paraula);
         }
     }
 
-    static Scanner sc = new Scanner(System.in);
+  
 
     static String[] PARAULES = {
         "hola","cadira","tisores","riu","fotografia","escala",
@@ -117,10 +117,11 @@ public class Eljocdelpenjat {
 
     // Demana una lletra vàlida
     public static char demanarLletra() {
+        Scanner teclat = new Scanner(System.in);
         char lletra;
         do {
             System.out.print("Entra una lletra: ");
-            lletra = sc.next().toLowerCase().charAt(0);
+            lletra = teclat.next().toLowerCase().charAt(0);
         } while (lletra < 'a' || lletra > 'z');
         return lletra;
     }
